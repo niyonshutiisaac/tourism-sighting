@@ -1,0 +1,280 @@
+we are going to make backend of the system of tourism sighting and based on the frontend you see and i need you to take this as serious real world app that we are developing not demo and i want you to develop professional backend using php,mysql and embed into the html file and change it into .php file and correct some mistakes that you will see in frontend like un designed input box and other modal that re not in proper palces and design profrssional backend using only php and mysql and database schema for project but it can be good if you take this as something to consider on while developing and add other functionalities that you will find in frontend codes like profile database i dont need anything that not functional i need all things functional the structure of the backend is like this and you must be careful because this project will be submitted to my lectureYou are an expert full-stack engineer, cloud architect, cybersecurity specialist, and UI/UX designer.
+Your task is to generate a complete, production-ready PHP web application called “Kigali Sights Tourism System”, following the exact specifications below.
+
+Your output must produce:
+
+All PHP, HTML, CSS, .htaccess, SQL, and configuration files
+
+Setup commands and deployment steps
+
+A clean, maintainable folder structure
+
+Secure, professional, grading-rubric-compliant implementation
+
+✅ 1. INFRASTRUCTURE REQUIREMENTS (Azure VM – 25 pts)
+
+Generate very clear instructions to:
+
+Deploy Ubuntu Server VM on Azure
+
+Configure NSG rules
+
+Allow Port 22 (SSH)
+
+Allow Port 80 (HTTP)
+
+Install complete LAMP Stack
+
+Apache2
+
+MySQL Server
+
+PHP 8.x + php-mysql + libapache2-mod-php
+
+Start and enable all services
+
+Verify server functionality
+
+File path must be:
+
+/var/www/html/
+
+✅ 2. DATABASE REQUIREMENTS (20 pts)
+
+Generate SQL + instructions to:
+
+Create MySQL Database + Privileged User
+
+Database name: tourism_db
+
+User: php_user
+
+Password: placeholder but clearly indicated
+
+Create the exact two required tables
+Table 1 — sightings
+CREATE TABLE sightings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    location ENUM('Volcanoes NP', 'Akagera NP', 'Nyungwe Forest') NOT NULL,
+    sighting_details TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+Table 2 — users
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL
+);
+
+Insert the first admin user using password_hash()
+
+Provide:
+
+PHP snippet to generate hash
+
+SQL snippet to insert
+
+✅ 3. APPLICATION FUNCTIONALITY (45 pts)
+
+Generate all required PHP files with professional code:
+
+Public Sighting Logger (10 pts)
+
+index.html
+
+Clean form
+
+Dropdown: Volcanoes NP, Akagera NP, Nyungwe Forest
+
+Textarea for sighting
+
+Professional UI
+
+POST → log_sighting.php
+
+log_sighting.php
+
+Secure DB connection
+
+Prepared statements ONLY
+
+Validation + sanitization
+
+Feedback message
+
+Authentication System (20 pts)
+
+Create:
+
+login – Modern design, clean login form
+
+auth.php –
+
+Validate login
+
+Session start
+
+password_verify()
+
+Redirect logic
+
+dashboard –
+
+Session-protected
+
+Display all sightings in clean table
+
+Logout button
+
+logout.php – Fully destroy session
+
+Security Implementation (15 pts)
+
+Mandatory:
+
+ONLY prepared statements:
+
+$stmt = $pdo->prepare("INSERT ...");
+$stmt->execute([$value1, $value2]);
+
+
+password_hash() + password_verify()
+
+Input validation
+
+Session timeout 30 minutes
+
+Regenerate session IDs
+
+Prevent unauthenticated access to dashboard
+
+✅ 4. APACHE URL REWRITING (10 pts)
+
+Generate:
+
+Instructions to enable mod_rewrite
+
+Update Apache config (AllowOverride All)
+
+.htaccess with clean URLs
+
+Routes required:
+
+URL	Internally Loads
+/login	login
+/dashboard	dashboard
+/logout	logout.php
+✅ 5. FILE STRUCTURE
+
+AI must generate:
+
+/var/www/html/
+│── index.html
+│── log_sighting.php
+│── login
+│── auth.php
+│── dashboard
+│── logout.php
+│── style.css
+└── .htaccess
+
+
+Each file must be fully coded, secure, clean, and validated.
+
+✅ 6. DESIGN GUIDELINES (Rwanda theme)
+
+AI must implement:
+
+Clean professional layout
+
+Green/blue color palette
+
+Responsive design
+
+Clear typography
+
+Accessible labels
+
+Professional spacing & alignment
+
+✅ 7. SECURITY REQUIREMENTS (MANDATORY)
+
+All database operations must follow this pattern:
+
+$stmt = $pdo->prepare("INSERT INTO sightings (location, sighting_details)
+                       VALUES (?, ?)");
+$stmt->execute([$location, $details]);
+
+
+Password best practice:
+
+$hash = password_hash($password, PASSWORD_DEFAULT);
+$valid = password_verify($input, $stored_hash);
+
+
+Session rules:
+
+Start sessions securely
+
+30-minute session timeout
+
+Session regeneration
+
+Dashboard access only when logged in
+
+✅ 8. OUTPUT FORMAT REQUIRED
+
+AI must return:
+
+A. Complete codebase
+
+All PHP files
+
+All HTML
+
+All CSS
+
+.htaccess
+
+Database connection file
+
+B. Deployment steps
+
+Azure VM creation
+
+LAMP installation
+
+Database setup
+
+File uploads
+
+Testing checklist
+
+C. Security explanations
+
+Why each measure is used
+
+How prepared statements protect
+
+Why password_hash()/verify() is mandatory
+
+Session hardening
+
+D. Final full system ready to copy and deploy
+🎯 Final Objective
+
+Produce a fully functional, secure, cleanly designed, 100/100 scoring Kigali Sights Tourism System, matching:
+
+Cloud deployment best practices
+
+LAMP architecture standards
+
+Security best practices
+
+PHP professional coding patterns
+
+UI/UX principles
+
+The grading rubric
+
